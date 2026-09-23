@@ -20,6 +20,7 @@ if {![catch {exec pkg-config --variable=libdir gpsim} libdir]} {
 }
 lappend libpath [file join $root chmodule/.libs] $root
 lappend libpath /usr/local/lib /usr/local/lib64 /usr/lib /usr/lib64
+lappend libpath $env(HOME)/usr/local/lib64
 
 set found {}
 foreach path $libpath {
