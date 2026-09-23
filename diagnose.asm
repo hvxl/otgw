@@ -367,9 +367,6 @@ MainLoop	bcf	INTCON,GIE	;Disable interrupts
 		clrf	T1CON
 		clrf	T2CON
 
-		btfsc	NoThermostat
-		bcf	TSTAT		;Indicate absence of thermostat
-
 		clrf	seccount
 		bcf	SlaveOut	;Prevent low-voltage heat demand
 
@@ -556,6 +553,11 @@ OpenCircuit	btfsc	NoThermostat
 		bra	TCheckReturn
 		bsf	NoThermostat	;Thermostat has been disconnected
 SetupCompModule
+		banksel	PORTB
+		btfsc	NoThermostat
+		bcf	TSTAT		;Indicate absence of thermostat
+		btfss	NoThermostat
+		bsf	TSTAT		;Indicate presence of thermostat
 		banksel	CM1CON0		;Bank 2
 		;Bit 7 CxINTP = 0 - No interrupt on positive edge
 		;Bit 6 CxINTN = 0 - No interrupt on negative edge
