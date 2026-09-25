@@ -279,49 +279,30 @@ public:
    }
 };
 
-class StringAttribute : public String {
+class OTStringAttribute : public String {
    Boiler *ot;
+   guint8 id;
 
 public:
-   StringAttribute(Boiler *_ot)
-     : String("string", "", "Configure string"), ot(_ot)
+   OTStringAttribute(const char *_name, Boiler *_ot, guint8 _id,
+     const char *desc = nullptr)
+     : String(_name, "", desc), ot(_ot), id(_id)
    {
-   }
-
-   void set(Value *v) {
-       if (typeid(*v) == typeid(String)) {
-	   char buff[256];
-	   v->get(buff, sizeof(buff));
-	   set(buff);
-       }
    }
 
    void set(const char *buffer, int len = 0) override {
        if (buffer && *buffer) {
-           guint8 id, cnt = 0;
-           char str[256];
-           char *s, *p;
-           const std::string usage = " string format: <id>: <value>";
-           id = strtol(buffer, &s, 10);
-           if (!*s) {
-               ot->SetupStr(id);
-               return;
-           }
-           if (*s++ != ':') {
-               throw Error(usage);
-           }
-           while (isspace(*s)) s++;
-           len = strlen(s);
+           len = strlen(buffer);
            if (len > 255) { 
                throw Error(" string too long (max: 255)");
            }
-           strcpy(str, s);
-           ot->SetupStr(id, len, str);
+           if (len) {
+               ot->SetupStr(id, len, buffer);
+           } else {
+               ot->SetupStr(id);
+           }
        }
-   }
-
-   std::string toString() override {
-       return "";
+       String::set(buffer, len);
    }
 };
 
@@ -986,8 +967,12 @@ Boiler::Boiler(const char *name) : Opentherm(name, "Boiler") {
     addSymbol(m_responder);
     m_tsp = new TSPAttribute(this);
     addSymbol(m_tsp);
-    m_str = new StringAttribute(this);
-    addSymbol(m_str);
+    m_brand = new OTStringAttribute("brand", this, 93, "Configure brand");
+    addSymbol(m_brand);
+    m_version = new OTStringAttribute("version", this, 94, "Configure brand version");
+    addSymbol(m_version);
+    m_serial = new OTStringAttribute("serial", this, 95, "Configure brand serial number");
+    addSymbol(m_serial);
     m_garbage = new Integer("garbage", 0, "Dual protocol");
     addSymbol(m_garbage);
 
@@ -1000,6 +985,12 @@ Boiler::~Boiler() {
     delete m_responder;
     removeSymbol(m_tsp);
     delete m_tsp;
+    removeSymbol(m_brand);
+    delete m_brand;
+    removeSymbol(m_version);
+    delete m_version;
+    removeSymbol(m_serial);
+    delete m_serial;
     removeSymbol(m_garbage);
     delete m_garbage;
 }
@@ -1168,7 +1159,7 @@ void Boiler::SetupStr(guint8 id) {
     str.erase(id);
 }
 
-void Boiler::SetupStr(guint8 id, guint8 len, char *data) {
+void Boiler::SetupStr(guint8 id, guint8 len, const char *data) {
     str[id].assign(data, data + len);
 }
 

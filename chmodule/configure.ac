@@ -1,9 +1,9 @@
-AC_INIT([gpsim_otgw], 1.0)
+AC_INIT([gpsim_otgw],[1.0])
 AC_PROG_CXX
 LT_INIT([disable-static])
 AM_INIT_AUTOMAKE([foreign])
 AC_CONFIG_FILES([Makefile])
-AC_CONFIG_HEADER([config.h])
+AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_MACRO_DIRS([m4])
 
 PKG_CHECK_MODULES([GLIB], [glib-2.0])

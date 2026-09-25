@@ -2,9 +2,9 @@ test "Read string with thermostat requesting invalid data"
 constraint p16f1847
 
 load boiler.stc
-Boiler.string = "93: Test"
-Boiler.string = "94: 1.0"
-Boiler.string = "95: 72374181-b95d-4c78-9f61-388934fe8c80"
+Boiler.brand = "Test"
+Boiler.version = "1.0"
+Boiler.serial = "72374181-b95d-4c78-9f61-388934fe8c80"
 
 load thermostat.stc
 Thermostat.tx = 0x005D0400

@@ -65,7 +65,7 @@ class RespondAttribute;
 class ReportAttribute;
 class PowerAttribute;
 class TSPAttribute;
-class StringAttribute;
+class OTStringAttribute;
 class OTInput;
 class OTOutput;
 class Transmitter;
@@ -85,7 +85,7 @@ protected:
 public:
    Opentherm(const char *_name, const char *_desc);
    virtual ~Opentherm();
-   virtual const char *GetDevice() {};
+   virtual const char *GetDevice() {return NULL;};
 
    unsigned int interface_seq_no;
    Float *m_v_low;
@@ -164,7 +164,7 @@ public:
 class Boiler : public Opentherm, public TriggerObject {
    RespondAttribute *m_responder;
    TSPAttribute *m_tsp;
-   StringAttribute *m_str;
+   OTStringAttribute *m_brand, *m_version, *m_serial;
    Integer *m_garbage;
    guint64 mode_time, dhw_time;
    guint32 response[256] = {};
@@ -184,7 +184,7 @@ public:
    void SetupTSP(guint8 id);
    void SetupTSP(guint8 id, guint8 cnt, guint8 list[]);
    void SetupStr(guint8 id);
-   void SetupStr(guint8 id, guint8 len, char *data);
+   void SetupStr(guint8 id, guint8 len, const char *data);
    virtual void ReceiveMode(bool b) override;
    virtual std::string SummaryReport();
    void callback() override;
