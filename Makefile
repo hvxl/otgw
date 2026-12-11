@@ -19,7 +19,7 @@ $(OUTPUT) $(COD): $(OTGWOBJECTS) $(SCRIPT)
 diagnose.hex diagnose.cod: $(DIAGOBJECTS) $(SCRIPT)
 	$(GPLINK) --map -s $(SCRIPT) -o $@ $(DIAGOBJECTS)
 
-interface.hex: $(INTFOBJECTS) $(SCRIPT)
+interface.hex interface.cod: $(INTFOBJECTS) $(SCRIPT)
 	$(GPLINK) --map -s $(SCRIPT) -o $@ $(INTFOBJECTS)
 
 %.o: %.asm
