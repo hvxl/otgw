@@ -1,0 +1,27 @@
+test "C2 command without a thermostat"
+
+load boiler.stc
+
+# Disconnect the thermostat
+Thermostat.mode = off
+
+go 2000000
+clearalttable
+Serial.tx = "AA=8\r"
+Serial.tx = "MI=150\r"
+
+go 10000000
+check R.008.... R10080000
+check R.000.... R00000000
+
+Serial.tx = "C2=42.88\r"
+go 12500000
+check "C2: \\S*" "C2: 42.88"
+check R.008.... R90082AE2
+check R.000.... R80001000
+
+Serial.tx = "C2=0\r"
+go 15000000
+check "C2: \\S*" "C2: 0.00"
+check R.008.... R10080000
+check R.000.... R00000000

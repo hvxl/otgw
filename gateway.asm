@@ -5,7 +5,7 @@
 
 #define		version		"6.8"
 #define		phase		"."	;a=alpha, b=beta, .=production
-#define		patch		"1"	;Comment out when not applicable
+#define		patch		"2"	;Comment out when not applicable
 ;#define	bugfix		"1"	;Comment out when not applicable
 #include	build.asm
 
@@ -2932,6 +2932,8 @@ MessageID8	btfsc	MsgResponse
 		goto	MsgID8Change
 		return
 MsgID8Change	bsf	MsgWriteOp	;TSetCH2 must be a WriteData request
+		movfw	controlsetpt3
+		andlw	b'01111111'	;Strip the SysCH2Setpoint bit
 		call	setbyte3
 		movfw	controlsetpt4
 		goto	setbyte4

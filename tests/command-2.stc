@@ -2,12 +2,14 @@ test "circuit2 command"
 
 load boiler.stc
 load thermostat.stc
+Thermostat.tx = 0x10080500
 
 go 4000000
 
 Serial.tx = "C2=45.6\r"
 go 8000000
 check {C2: [0-9.]*} {C2: 45.60}
+check R.008.... R10082D9A
 
 Serial.tx = "H2=0\r"
 go 9000000
