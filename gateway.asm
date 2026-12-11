@@ -5,7 +5,7 @@
 
 #define		version		"6.8"
 #define		phase		"."	;a=alpha, b=beta, .=production
-;#define	patch		"8"	;Comment out when not applicable
+#define		patch		"1"	;Comment out when not applicable
 ;#define	bugfix		"1"	;Comment out when not applicable
 #include	build.asm
 
@@ -2827,10 +2827,9 @@ ctrlsetptuser	clrw
 		movfw	controlsetpt2
 		goto	setbyte4
 
-ctrlsetptreturn	btfss	byte1,5		;Received Data-Invalid response?
-		return			;Setpoint acknowledged by boiler
+ctrlsetptreturn	btfsc	byte1,5		;Received Data-Invalid response?
 		bsf	SysCtrlSetpoint	;Zap the invalid value
-		return
+		goto	WordResponse
 
 ;DataID 2: Master Configuration
 ;The gateway will provide Smart Power support, even if the boiler doesn't.
